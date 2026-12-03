@@ -1,0 +1,9 @@
+{
+  "appId": "io.github.ravencdat.raven2fa",
+  "appName": "Raven 2FA",
+  "webDir": "www",
+  "backgroundColor": "#F6F6F3",
+  "android": {
+    "allowMixedContent": false
+  }
+}

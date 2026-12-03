@@ -1,0 +1,16 @@
+# Never commit your own backups (they contain your encrypted 2FA keys)
+raven-2fa-backup-*.json
+*-backup-*.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+node_modules/
+
+# Build output (Windows / Android)
+www/
+android/
+dist/

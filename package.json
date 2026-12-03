@@ -1,0 +1,43 @@
+{
+  "name": "raven-2fa-authenticator",
+  "productName": "Raven 2FA Authenticator",
+  "version": "1.0.0",
+  "description": "Offline, open-source 2FA authenticator (TOTP)",
+  "author": "Raven (ravencdat)",
+  "license": "MIT",
+  "homepage": "https://github.com/ravencdat/Raven-2FA-Authenticator",
+  "main": "electron/main.js",
+  "private": true,
+  "scripts": {
+    "test": "node tests/otp.test.mjs",
+    "prepare-www": "node scripts/prepare-www.mjs",
+    "start": "npm run prepare-www && electron .",
+    "build:win": "npm run prepare-www && electron-builder --win",
+    "android:sync": "npm run prepare-www && cap sync android"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "io.github.ravencdat.raven2fa",
+    "productName": "Raven 2FA Authenticator",
+    "directories": { "output": "dist" },
+    "files": ["electron/**", "www/**", "package.json"],
+    "win": {
+      "target": ["nsis", "portable"],
+      "icon": "assets/icon-only.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Raven-2FA-Authenticator-${version}-setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "Raven-2FA-Authenticator-${version}-portable.${ext}"
+    }
+  }
+}
